@@ -14,12 +14,18 @@ export const About: React.FC = () => {
         <div className="mx-auto w-full max-w-xs lg:mx-0">
           <div className="overflow-hidden rounded-3xl border border-burgundy-900/15 bg-white p-2 shadow-editorial">
             <div className="aspect-[4/5] overflow-hidden rounded-2xl bg-cream-100">
-              <img
-                src={PROFILE.portraitSrc}
-                alt="Tarun V — AI & Data Science undergraduate and Full Stack Developer"
-                loading="lazy"
-                className="h-full w-full object-cover object-top"
-              />
+              <picture className="block h-full w-full">
+                <source srcSet={PROFILE.portraitWebpSrc} type="image/webp" />
+                <img
+                  src={PROFILE.portraitSrc}
+                  width={863}
+                  height={1024}
+                  alt="Tarun V — Full Stack Developer and B.Tech Artificial Intelligence and Data Science student at Rathinam Technical Campus"
+                  loading="lazy"
+                  decoding="async"
+                  className="h-full w-full object-cover object-top"
+                />
+              </picture>
             </div>
             <div className="px-2 pb-2 pt-3">
               <p className="font-display text-base font-bold text-ink-900">{PROFILE.name}</p>

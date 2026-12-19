@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://portfoliyo-zeta-two.vercel.app/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://portfoliyo-zeta-two.vercel.app/tarun-portrait.jpg</image:loc>
+      <image:title>Tarun V — Full Stack Developer and AI &amp; Data Science Student</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://portfoliyo-zeta-two.vercel.app/og-image.png</image:loc>
+      <image:title>Tarun V Portfolio</image:title>
+    </image:image>
+  </url>
+</urlset>

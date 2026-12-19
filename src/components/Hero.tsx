@@ -195,7 +195,7 @@ export const Hero: React.FC = () => {
           </svg>
 
           <h1 className="sr-only">
-            {PROFILE.name} — {PROFILE.role}
+            {PROFILE.name} — Full Stack Developer | AI &amp; Data Science | Embedded Systems &amp; Edge AI
           </h1>
 
           {/* Handwritten "full-stack" script */}
@@ -224,17 +224,24 @@ export const Hero: React.FC = () => {
         className="pointer-events-none relative z-20 mx-auto -mt-6 flex w-full max-w-6xl flex-1 items-end justify-center px-4 md:absolute md:inset-x-0 md:bottom-0 md:mt-0"
       >
         <div className="relative h-[50svh] max-h-[430px] min-h-[260px] w-[min(94vw,430px)] sm:h-[58svh] sm:max-h-[520px] md:h-[86svh] md:max-h-[820px] md:w-[min(82vw,680px)] lg:h-[89svh] lg:max-h-[870px] lg:w-[750px]">
-          <img
-            src={PROFILE.cutoutSrc}
-            alt="Tarun V — Full Stack, AI & Data Science, and Embedded Systems Engineer"
-            className="h-full w-full object-contain object-bottom drop-shadow-[0_28px_52px_rgba(39,3,11,0.3)]"
-            style={{
-              WebkitMaskImage:
-                'linear-gradient(180deg, #000 0%, #000 80%, transparent 100%)',
-              maskImage:
-                'linear-gradient(180deg, #000 0%, #000 80%, transparent 100%)',
-            }}
-          />
+          <picture className="block h-full w-full">
+            <source srcSet={PROFILE.cutoutWebpSrc} type="image/webp" />
+            <img
+              src={PROFILE.cutoutSrc}
+              width={863}
+              height={1024}
+              fetchPriority="high"
+              decoding="async"
+              alt="Tarun V, Full Stack Developer and B.Tech Artificial Intelligence and Data Science student at Rathinam Technical Campus"
+              className="h-full w-full object-contain object-bottom drop-shadow-[0_28px_52px_rgba(39,3,11,0.3)]"
+              style={{
+                WebkitMaskImage:
+                  'linear-gradient(180deg, #000 0%, #000 80%, transparent 100%)',
+                maskImage:
+                  'linear-gradient(180deg, #000 0%, #000 80%, transparent 100%)',
+              }}
+            />
+          </picture>
         </div>
       </motion.div>
 
@@ -317,11 +324,17 @@ export const Hero: React.FC = () => {
             </div>
 
             <div className="mx-auto my-[5%] aspect-[92/112] w-[39%] overflow-hidden rounded-[5px] bg-[#dfe4e1] ring-1 ring-black/10">
-              <img
-                src={PROFILE.cutoutSrc}
-                alt="Tarun V engineer card portrait"
-                className="h-full w-full object-cover object-top"
-              />
+              <picture className="block h-full w-full">
+                <source srcSet={PROFILE.cutoutWebpSrc} type="image/webp" />
+                <img
+                  src={PROFILE.cutoutSrc}
+                  width={863}
+                  height={1024}
+                  decoding="async"
+                  alt="Tarun V portrait on engineer ID badge"
+                  className="h-full w-full object-cover object-top"
+                />
+              </picture>
             </div>
 
             <div className="space-y-[2.2%]">

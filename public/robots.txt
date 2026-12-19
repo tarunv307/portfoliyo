@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://portfoliyo-zeta-two.vercel.app/sitemap.xml

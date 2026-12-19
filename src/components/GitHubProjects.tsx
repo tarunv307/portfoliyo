@@ -130,7 +130,7 @@ export const GitHubProjects: React.FC = () => {
             MORE PROJECTS
           </h2>
           <p className="mt-2 max-w-xl text-sm leading-relaxed text-ink-700 sm:text-base">
-            Public repositories fetched directly from GitHub, excluding the three featured case studies above.
+            Public repositories fetched directly from GitHub, excluding the featured case studies above.
           </p>
         </div>
 

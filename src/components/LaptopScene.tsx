@@ -20,6 +20,7 @@ export const LaptopScene: React.FC = () => {
   const sectionRef = useRef<HTMLElement | null>(null);
   const [activeIndex, setActiveIndex] = useState<number>(0);
   const [viewMode, setViewMode] = useState<'3d' | 'embed'>('3d');
+  const [shouldLoad3D, setShouldLoad3D] = useState<boolean>(false);
   const [isDesktop, setIsDesktop] = useState<boolean>(true);
   const prefersReducedMotion = useReducedMotion() ?? false;
 
@@ -29,6 +30,26 @@ export const LaptopScene: React.FC = () => {
     window.addEventListener('resize', sync);
     return () => window.removeEventListener('resize', sync);
   }, []);
+
+  useEffect(() => {
+    if (shouldLoad3D) return;
+    const node = sectionRef.current;
+    if (!node || typeof IntersectionObserver === 'undefined') {
+      setShouldLoad3D(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setShouldLoad3D(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: '500px 0px' }
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [shouldLoad3D]);
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -161,20 +182,26 @@ export const LaptopScene: React.FC = () => {
               className="mx-auto flex w-full flex-col items-center justify-center"
             >
               {viewMode === '3d' ? (
-                <Suspense
-                  fallback={
-                    <div className="flex h-[260px] w-full items-center justify-center rounded-2xl border border-burgundy-900/10 bg-white/70 font-mono text-xs text-ink-500 min-[390px]:h-[300px] sm:h-[400px] lg:h-[520px] xl:h-[560px]">
-                      Initializing 3D MacBook Pro…
-                    </div>
-                  }
-                >
-                  <LaptopModel3D
-                    scrollProgress={smoothProgress}
-                    activeProject={activeProject}
-                    reducedMotion={prefersReducedMotion}
-                    onOpenLive={handleOpenLive}
-                  />
-                </Suspense>
+                shouldLoad3D ? (
+                  <Suspense
+                    fallback={
+                      <div className="flex h-[260px] w-full items-center justify-center rounded-2xl border border-burgundy-900/10 bg-white/70 font-mono text-xs text-ink-500 min-[390px]:h-[300px] sm:h-[400px] lg:h-[520px] xl:h-[560px]">
+                        Initializing 3D MacBook Pro…
+                      </div>
+                    }
+                  >
+                    <LaptopModel3D
+                      scrollProgress={smoothProgress}
+                      activeProject={activeProject}
+                      reducedMotion={prefersReducedMotion}
+                      onOpenLive={handleOpenLive}
+                    />
+                  </Suspense>
+                ) : (
+                  <div className="flex h-[260px] w-full items-center justify-center rounded-2xl border border-burgundy-900/10 bg-white/70 font-mono text-xs text-ink-500 min-[390px]:h-[300px] sm:h-[400px] lg:h-[520px] xl:h-[560px]">
+                    3D MacBook Pro Showcase Ready
+                  </div>
+                )
               ) : (
                 <div className="w-full max-w-[740px]">
                   <div className="overflow-hidden rounded-t-2xl border-[5px] border-[#d6d2cf] bg-[#141416] p-1 shadow-2xl sm:border-[6px]">

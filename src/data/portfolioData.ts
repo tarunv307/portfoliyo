@@ -19,10 +19,10 @@ export const PROFILE = {
   wordmark: 'TARUN V',
   scriptTag: 'full-stack',
   discipline: 'SOFTWARE · AI · EMBEDDED ENGINEERING',
-  role: 'Full Stack Developer · AI & Data Science Engineer · Embedded Systems Developer',
+  role: 'Full Stack Developer · AI & Data Science · Embedded Systems & Edge AI',
   subRole: 'Cloud Computing · IoT & Edge AI',
   supportingText:
-    'Designing production web systems, RAG-driven engineering pipelines, industrial digital twins, and ESP32 edge hardware.',
+    'Designing production web systems, RAG-driven engineering pipelines, ECG Edge AI telemetry, industrial digital twins, and ESP32 hardware.',
   education: {
     degree: 'B.Tech Artificial Intelligence and Data Science',
     institution: 'Rathinam Technical Campus',
@@ -31,10 +31,12 @@ export const PROFILE = {
   location: 'Coimbatore, Tamil Nadu, India',
   githubUrl: 'https://github.com/tarunv307',
   githubUsername: 'tarunv307',
-  linkedinUrl: 'https://linkedin.com/in/tarun-v-397202371/',
+  linkedinUrl: 'https://www.linkedin.com/in/tarun-v-397202371/',
   email: 'tv4002328@gmail.com',
   portraitSrc: '/tarun-portrait.jpg',
+  portraitWebpSrc: '/tarun-portrait.webp',
   cutoutSrc: '/tarun-cutout.png',
+  cutoutWebpSrc: '/tarun-cutout.webp',
 };
 
 export const BADGE_CARD = {
@@ -51,8 +53,8 @@ export const BADGE_CARD = {
 };
 
 export const ABOUT_COPY = [
-  "I'm Tarun V, an Artificial Intelligence and Data Science student passionate about building full-stack applications, AI-powered engineering platforms, cloud solutions, and embedded IoT systems.",
-  'I focus on turning complex domain problems into structured software products—spanning RAG-assisted procurement systems, client-side developer platforms, real-time industrial digital twins, and ESP32 sensor firmware.',
+  "I'm Tarun V, a B.Tech Artificial Intelligence and Data Science student at Rathinam Technical Campus (Class of 2029) passionate about full-stack development, AI & data science, cloud computing, embedded systems, and Edge AI.",
+  'I focus on turning complex domain problems into structured software products—spanning RAG-assisted engineering procurement systems, client-side developer platforms, single-lead ECG Edge AI telemetry, real-time industrial digital twins, and ESP32 sensor firmware.',
 ];
 
 export const FEATURED_PROJECTS: FeaturedProject[] = [
@@ -100,10 +102,54 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
     category: 'Developer Platform',
   },
   {
-    id: 'engi-ai',
+    id: 'cardiosense-ai',
     number: '02',
+    ticketTitle: 'CARDIOSENSE AI',
+    title: 'CardioSense AI',
+    tagline: 'Chest-Worn Single-Lead ECG & Movement Monitoring Platform',
+    ticketRows: ['ECG + EDGE AI', 'ESP32-C3 + BLE', 'VERCEL DEPLOYMENT'],
+    descKey: '// cardiosense ai',
+    descText:
+      '— a chest-worn, three-electrode, single-lead ECG and movement monitoring aid combining ESP32-C3 BLE firmware, FastAPI ECG signal processing, React web dashboard, and Android mobile companion.',
+    description:
+      'Chest-worn, three-electrode, single-lead ECG and movement monitoring platform built with React 18 + Vite, React Native (Android + BLE), FastAPI + PostgreSQL + Firebase, and ESP32-C3 + AD8232 + MPU6050.',
+    problemSolved:
+      'Continuous single-lead ECG and motion monitoring outside clinical environments requires deterministic signal filtering, resilient BLE streaming, and structured escalation workflows.',
+    engineeringApproach:
+      'Architected a full-stack monorepo pairing ESP32-C3 FreeRTOS firmware (AD8232 at 250 Hz + MPU6050 at 50 Hz) with FastAPI ECG DSP (0.5–40 Hz bandpass, 50 Hz notch, Pan-Tompkins) and live Recharts telemetry.',
+    architectureNodes: [
+      {
+        layer: 'Web & Mobile',
+        detail: 'React 18, TypeScript, Vite, Tailwind CSS, Recharts; React Native Android app (BLE)',
+      },
+      {
+        layer: 'Backend & DSP',
+        detail: 'FastAPI, PostgreSQL, Firebase, ECG DSP (0.5–40 Hz + 50 Hz notch + Pan-Tompkins), PDF/CSV',
+      },
+      {
+        layer: 'Edge Firmware',
+        detail: 'ESP32-C3 FreeRTOS, AD8232 ECG (250 Hz), MPU6050 IMU (50 Hz), BLE GATT + Wi-Fi fallback',
+      },
+    ],
+    functionality: [
+      'Live single-lead ECG web dashboard with signal quality screening and telemetry charts',
+      'ESP32-C3 BLE GATT + Wi-Fi fallback streaming to Android mobile and cloud backend',
+      'Server-side SOS countdown workflow and exportable PDF/CSV monitoring reports',
+    ],
+    demoUrl: 'https://cardiosense-ai-omega.vercel.app',
+    githubUrl: 'https://github.com/tarunv307/cardiosense-ai',
+    githubLabel: 'GitHub Repository',
+    isGithubProfileFallback: false,
+    repoName: 'cardiosense-ai',
+    stack: ['React', 'TypeScript', 'FastAPI', 'PostgreSQL', 'Firebase', 'ESP32-C3', 'React Native'],
+    category: 'Edge AI & Health Telemetry',
+    statusNote: 'Monitoring aid — not a medical diagnostic device.',
+  },
+  {
+    id: 'engi-ai',
+    number: '03',
     ticketTitle: 'ENGIAI 3.0',
-    title: 'EngiAI 3.0',
+    title: 'EngiAI 3.0 (Engi-AI)',
     tagline: 'AI-Powered Engineering Data & Procurement Assistant',
     ticketRows: ['TECHGIUM 10TH ED.', 'AI & DATA PIPELINE', 'NEXT.JS + FASTAPI'],
     descKey: '// engiai 3.0',
@@ -152,7 +198,7 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
   },
   {
     id: 'digital-twin',
-    number: '03',
+    number: '04',
     ticketTitle: 'DIGITAL TWIN',
     title: 'Digital Twin — Smart Shift Handover',
     tagline: 'Real-Time Industrial Telemetry & Shift Operations',
@@ -195,7 +241,7 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
   },
   {
     id: 'tarunsfxo-lms',
-    number: '04',
+    number: '05',
     ticketTitle: 'TARUNSFXO LMS',
     title: 'TarunsFXO LMS',
     tagline: 'Full-Stack Learning Management & Coding Practice Platform',
@@ -237,7 +283,7 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
   },
   {
     id: 'embedded-iot',
-    number: '05',
+    number: '06',
     ticketTitle: 'EMBEDDED & IOT',
     title: 'ESP32 AQM & RoadSoS Edge Systems',
     tagline: 'Firmware, BLE Telemetry & Sensor-Fusion Safety',
@@ -280,7 +326,7 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
   },
   {
     id: 'mitra',
-    number: '06',
+    number: '07',
     ticketTitle: 'MITRA',
     title: 'Mitra — Grocery ERP & Voice AI',
     tagline: 'Bilingual Retail Store POS, OCR Billing & Tamil/English Voice ERP',
@@ -331,7 +377,7 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
   },
   {
     id: 'be-happy-entertainment',
-    number: '07',
+    number: '08',
     ticketTitle: 'BE HAPPY OTT',
     title: 'Be Happy Entertainment',
     tagline: 'Cinematic OTT Streaming & Production Showcase Platform',
@@ -385,6 +431,7 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
 export const EXCLUDED_FEATURED_REPOS = new Set<string>([
   'engi-ai',
   'zenvio-fxo',
+  'cardiosense-ai',
   'digital-twin-handover-project',
   'esp32-air-sensor-aqm',
   'grocery',
@@ -422,7 +469,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
       'RAG',
       'Computer Vision',
     ],
-    verifiedProjects: ['EngiAI 3.0 (pgvector + OpenAI)', 'CardioSense (SQI + SciPy)', 'Vizhi (SIH26228)'],
+    verifiedProjects: ['EngiAI 3.0 (pgvector + OpenAI)', 'CardioSense AI (ECG DSP + SQI)', 'Vizhi (SIH26228)'],
   },
   {
     id: 'cloud',
