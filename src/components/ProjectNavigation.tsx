@@ -29,7 +29,7 @@ export const ProjectNavigation: React.FC<ProjectNavigationProps> = ({
           type="button"
           onClick={onPrevious}
           aria-label="Previous case"
-          className="group inline-flex items-center gap-1.5 rounded-full text-burgundy-950 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-burgundy-700"
+          className="group inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 rounded-full px-1 text-burgundy-950 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-burgundy-700"
         >
           <span
             className="flex h-8 w-8 items-center justify-center rounded-full border-[1.5px] border-current transition-transform duration-200 group-hover:scale-105"
@@ -61,7 +61,7 @@ export const ProjectNavigation: React.FC<ProjectNavigationProps> = ({
                 aria-selected={active}
                 aria-label={`Project ${proj.number}: ${proj.title}`}
                 onClick={() => onSelectIndex(idx)}
-                className={`rounded-full px-2 py-0.5 font-mono text-[10px] font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-burgundy-700 ${
+                className={`inline-flex min-h-[44px] items-center justify-center rounded-full px-2.5 py-0.5 font-mono text-[10px] font-semibold transition sm:min-h-[28px] sm:px-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-burgundy-700 ${
                   active
                     ? 'bg-burgundy-900 text-cream-50'
                     : 'bg-cream-100 text-ink-700 hover:bg-cream-200'
@@ -81,7 +81,7 @@ export const ProjectNavigation: React.FC<ProjectNavigationProps> = ({
           type="button"
           onClick={onNext}
           aria-label="Next case"
-          className="group inline-flex items-center gap-1.5 rounded-full text-burgundy-950 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-burgundy-700"
+          className="group inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 rounded-full px-1 text-burgundy-950 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-burgundy-700"
         >
           <span className="text-xs font-semibold">next</span>
           <span
@@ -108,7 +108,7 @@ export const ProjectNavigation: React.FC<ProjectNavigationProps> = ({
         <button
           type="button"
           onClick={onExploreMore}
-          className="inline-flex items-center gap-1 rounded font-semibold text-burgundy-800 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-burgundy-700"
+          className="inline-flex min-h-[44px] items-center gap-1 rounded px-1 font-semibold text-burgundy-800 hover:underline sm:min-h-[28px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-burgundy-700"
         >
           <span>Repositories</span>
           <ArrowDown className="h-3 w-3" aria-hidden="true" />

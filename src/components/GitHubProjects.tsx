@@ -116,20 +116,20 @@ export const GitHubProjects: React.FC = () => {
     <section
       id="more-projects"
       aria-labelledby="more-projects-heading"
-      className="mx-auto max-w-7xl px-4 py-16 sm:px-8 sm:py-24"
+      className="mx-auto max-w-7xl scroll-mt-20 px-4 py-12 sm:scroll-mt-24 sm:px-8 sm:py-16 lg:py-24"
     >
       <div className="flex flex-col justify-between gap-6 border-b border-burgundy-900/15 pb-8 md:flex-row md:items-end">
-        <div>
+        <div className="min-w-0">
           <p className="font-mono text-xs uppercase tracking-[0.24em] text-burgundy-700">
             Open Source &amp; Experiments
           </p>
           <h2
             id="more-projects-heading"
-            className="mt-2 font-display text-3xl font-extrabold uppercase tracking-tight text-ink-900 sm:text-5xl"
+            className="mt-2 break-words font-display text-3xl font-extrabold uppercase tracking-tight text-ink-900 sm:text-5xl lg:text-6xl"
           >
             MORE PROJECTS
           </h2>
-          <p className="mt-2 max-w-xl text-sm leading-relaxed text-ink-700 sm:text-base">
+          <p className="mt-2 max-w-xl break-words text-base leading-relaxed text-ink-700">
             Public repositories fetched directly from GitHub, excluding the featured case studies above.
           </p>
         </div>
@@ -138,7 +138,7 @@ export const GitHubProjects: React.FC = () => {
           href={`${PROFILE.githubUrl}?tab=repositories`}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex w-fit items-center gap-2 rounded-full border border-burgundy-900/20 bg-cream-100 px-5 py-2.5 text-xs font-semibold text-ink-900 transition hover:bg-burgundy-800 hover:text-cream-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-burgundy-700"
+          className="inline-flex min-h-[44px] w-fit items-center gap-2 rounded-full border border-burgundy-900/20 bg-cream-100 px-5 py-2.5 text-xs font-semibold text-ink-900 transition hover:bg-burgundy-800 hover:text-cream-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-burgundy-700"
         >
           <Github className="h-4 w-4" aria-hidden="true" />
           <span>View All Repositories on GitHub</span>
@@ -163,7 +163,7 @@ export const GitHubProjects: React.FC = () => {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search repositories, languages, or topics..."
-              className="w-full rounded-xl border border-burgundy-900/15 bg-white py-2.5 pl-10 pr-4 text-sm text-ink-900 placeholder:text-ink-500/70 focus:border-burgundy-700 focus:outline-none focus:ring-2 focus:ring-burgundy-700/20"
+              className="min-h-[44px] w-full rounded-xl border border-burgundy-900/15 bg-white py-2.5 pl-10 pr-4 text-base text-ink-900 placeholder:text-ink-500/70 focus:border-burgundy-700 focus:outline-none focus:ring-2 focus:ring-burgundy-700/20 sm:text-sm"
             />
           </div>
 
@@ -175,7 +175,7 @@ export const GitHubProjects: React.FC = () => {
                   key={lang}
                   type="button"
                   onClick={() => setSelectedLanguage(lang)}
-                  className={`rounded-full px-3 py-1.5 font-mono text-xs transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-burgundy-700 ${
+                  className={`inline-flex min-h-[44px] items-center rounded-full px-3.5 py-2 font-mono text-xs transition sm:min-h-[34px] sm:px-3 sm:py-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-burgundy-700 ${
                     active
                       ? 'bg-burgundy-800 text-cream-50'
                       : 'border border-burgundy-900/15 bg-cream-100 text-ink-700 hover:bg-cream-200'
@@ -267,7 +267,7 @@ export const GitHubProjects: React.FC = () => {
                     )}
                   </div>
 
-                  <p className="mt-2.5 text-xs leading-relaxed text-ink-700">
+                  <p className="mt-2.5 break-words text-base leading-relaxed text-ink-700 sm:text-sm">
                     {repo.description ?? 'Public repository on GitHub.'}
                   </p>
 
@@ -290,7 +290,7 @@ export const GitHubProjects: React.FC = () => {
                     href={repo.html_url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-burgundy-800 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-burgundy-700 rounded"
+                    className="inline-flex min-h-[44px] items-center gap-1.5 rounded text-xs font-semibold text-burgundy-800 hover:underline sm:min-h-[32px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-burgundy-700"
                   >
                     <Github className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>Repository</span>
@@ -302,7 +302,7 @@ export const GitHubProjects: React.FC = () => {
                       href={repo.homepage}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 font-mono text-[11px] font-medium text-ink-700 hover:text-burgundy-800 hover:underline"
+                      className="inline-flex min-h-[44px] items-center gap-1 font-mono text-[11px] font-medium text-ink-700 hover:text-burgundy-800 hover:underline sm:min-h-[32px]"
                     >
                       <span>Live</span>
                       <ExternalLink className="h-3 w-3" aria-hidden="true" />
@@ -320,7 +320,7 @@ export const GitHubProjects: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setShowAll((prev) => !prev)}
-                  className="rounded-full border border-burgundy-900/20 bg-cream-100 px-6 py-2.5 text-xs font-semibold text-ink-900 transition hover:bg-burgundy-800 hover:text-cream-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-burgundy-700"
+                  className="inline-flex min-h-[44px] items-center rounded-full border border-burgundy-900/20 bg-cream-100 px-6 py-2.5 text-xs font-semibold text-ink-900 transition hover:bg-burgundy-800 hover:text-cream-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-burgundy-700"
                 >
                   {showAll
                     ? 'Show Fewer Repositories'

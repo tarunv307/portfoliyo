@@ -99,20 +99,20 @@ export const LaptopScene: React.FC = () => {
       id="work"
       ref={sectionRef}
       aria-labelledby="work-heading"
-      className="work-studio-bg relative w-full lg:min-h-[160vh]"
+      className="work-studio-bg relative w-full scroll-mt-20 sm:scroll-mt-24 lg:min-h-[160vh]"
     >
       {/* Sticky on desktop (lg+); natural non-clipping vertical flow on mobile/tablet */}
-      <div className="flex w-full flex-col justify-center px-3 py-14 sm:px-6 sm:py-16 lg:sticky lg:top-0 lg:min-h-[100svh] lg:overflow-hidden lg:pb-6 lg:pt-20">
+      <div className="flex w-full flex-col justify-center px-4 py-12 sm:px-8 sm:py-16 lg:sticky lg:top-0 lg:min-h-[100svh] lg:overflow-hidden lg:pb-6 lg:pt-20">
         <div className="mx-auto w-full max-w-[1380px]">
           {/* Header + Project Selector Tabs */}
-          <div className="mb-3 flex flex-col justify-between gap-2.5 border-b border-burgundy-900/12 pb-3 lg:mb-4 lg:flex-row lg:items-end">
-            <div>
+          <div className="mb-3 flex flex-col justify-between gap-3 border-b border-burgundy-900/12 pb-3 lg:mb-4 lg:flex-row lg:items-end">
+            <div className="min-w-0">
               <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-burgundy-700 sm:text-[11px]">
                 3D MacBook Pro Showcase · Live Websites
               </p>
               <h2
                 id="work-heading"
-                className="mt-0.5 text-2xl font-extrabold tracking-tight text-ink-900 sm:text-3xl"
+                className="mt-0.5 text-3xl font-extrabold tracking-tight text-ink-900 sm:text-4xl"
               >
                 Engineering Case Studies
               </h2>
@@ -133,7 +133,7 @@ export const LaptopScene: React.FC = () => {
                       role="tab"
                       aria-selected={active}
                       onClick={() => handleSelectProject(idx)}
-                      className={`rounded-full px-2.5 py-1 font-mono text-[10px] font-semibold transition sm:px-3 sm:py-1.5 sm:text-[11px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-burgundy-700 ${
+                      className={`inline-flex min-h-[44px] items-center rounded-full px-3 py-1.5 font-mono text-[11px] font-semibold transition sm:min-h-[34px] sm:py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-burgundy-700 ${
                         active
                           ? 'bg-burgundy-900 text-cream-50 shadow-sm'
                           : 'border border-burgundy-900/15 bg-white/85 text-ink-700 hover:bg-white'
@@ -150,7 +150,7 @@ export const LaptopScene: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setViewMode('3d')}
-                  className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 font-mono text-[10px] font-semibold transition ${
+                  className={`inline-flex min-h-[44px] items-center gap-1 rounded-full px-3 py-1 font-mono text-[11px] font-semibold transition sm:min-h-[32px] sm:px-2.5 sm:text-[10px] ${
                     viewMode === '3d'
                       ? 'bg-burgundy-900 text-cream-50'
                       : 'text-ink-700 hover:text-burgundy-900'
@@ -162,7 +162,7 @@ export const LaptopScene: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setViewMode('embed')}
-                  className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 font-mono text-[10px] font-semibold transition ${
+                  className={`inline-flex min-h-[44px] items-center gap-1 rounded-full px-3 py-1 font-mono text-[11px] font-semibold transition sm:min-h-[32px] sm:px-2.5 sm:text-[10px] ${
                     viewMode === 'embed'
                       ? 'bg-burgundy-900 text-cream-50'
                       : 'text-ink-700 hover:text-burgundy-900'

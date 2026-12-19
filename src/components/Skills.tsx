@@ -11,23 +11,23 @@ export const Skills: React.FC = () => {
     <section
       id="skills"
       aria-labelledby="skills-heading"
-      className="relative border-t border-burgundy-900/12 bg-cream-100/65"
+      className="relative scroll-mt-20 border-t border-burgundy-900/12 bg-cream-100/65 sm:scroll-mt-24"
     >
       <div className="architectural-grid pointer-events-none absolute inset-0 opacity-45" aria-hidden="true" />
 
-      <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-8 sm:py-24">
+      <div className="relative mx-auto max-w-7xl px-4 py-12 sm:px-8 sm:py-16 lg:py-24">
         <div className="flex flex-col justify-between gap-6 border-b border-burgundy-900/15 pb-8 lg:flex-row lg:items-end">
-          <div className="max-w-2xl">
+          <div className="min-w-0 max-w-2xl">
             <p className="font-mono text-xs uppercase tracking-[0.24em] text-burgundy-700">
               Engineering Workspace · System Capabilities
             </p>
             <h2
               id="skills-heading"
-              className="mt-2 font-display text-3xl font-extrabold uppercase tracking-tight text-ink-900 sm:text-5xl"
+              className="mt-2 break-words font-display text-3xl font-extrabold uppercase tracking-tight text-ink-900 sm:text-5xl lg:text-6xl"
             >
               Technical Architecture
             </h2>
-            <p className="mt-2 text-sm leading-relaxed text-ink-700 sm:text-base">
+            <p className="mt-2 break-words text-base leading-relaxed text-ink-700">
               Select a domain module to inspect the tools, protocols, and verified builds supporting each layer of the stack.
             </p>
           </div>
@@ -93,18 +93,18 @@ export const Skills: React.FC = () => {
           </div>
 
           {/* Right: Active Domain Inspection Console */}
-          <div className="flex flex-col justify-between rounded-3xl border border-burgundy-900/15 bg-white p-6 shadow-editorial sm:p-8">
+          <div className="flex min-w-0 flex-col justify-between rounded-3xl border border-burgundy-900/15 bg-white p-5 shadow-editorial sm:p-8">
             <div>
-              <div className="flex items-center justify-between gap-3 border-b border-burgundy-900/10 pb-4">
-                <div className="flex items-center gap-2.5">
-                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-burgundy-900 text-cream-50">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-burgundy-900/10 pb-4">
+                <div className="flex min-w-0 items-center gap-2.5">
+                  <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-burgundy-900 text-cream-50">
                     <Cpu className="h-4 w-4" aria-hidden="true" />
                   </span>
-                  <div>
+                  <div className="min-w-0">
                     <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-burgundy-700">
                       Domain Specification
                     </p>
-                    <h3 className="font-display text-xl font-extrabold text-ink-900 sm:text-2xl">
+                    <h3 className="break-words font-display text-xl font-extrabold text-ink-900 sm:text-2xl">
                       {activeGroup.category}
                     </h3>
                   </div>
@@ -114,7 +114,7 @@ export const Skills: React.FC = () => {
                 </span>
               </div>
 
-              <p className="mt-4 text-sm leading-relaxed text-ink-700 sm:text-base">
+              <p className="mt-4 break-words text-base leading-relaxed text-ink-700">
                 {activeGroup.roleSummary}
               </p>
 

@@ -125,9 +125,9 @@ export const ProjectShowcase: React.FC<ProjectShowcaseProps> = ({
         type="button"
         onClick={handleOpen}
         aria-label={`Open ${project.title} live website in new tab`}
-        className="absolute inset-0 z-20 flex items-end justify-end p-5 text-left transition focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-burgundy-700"
+        className="absolute inset-0 z-20 flex min-h-[44px] min-w-[44px] items-end justify-end p-4 text-left transition sm:p-5 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-burgundy-700"
       >
-        <span className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-[#181012]/85 px-5 py-2.5 font-mono text-sm font-semibold text-white shadow-xl backdrop-blur-md transition duration-200 group-hover:scale-105 group-hover:bg-burgundy-900">
+        <span className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-white/30 bg-[#181012]/85 px-5 py-2.5 font-mono text-sm font-semibold text-white shadow-xl backdrop-blur-md transition duration-200 group-hover:bg-burgundy-900">
           <span>Open Live Site</span>
           <ExternalLink className="h-4 w-4" aria-hidden="true" />
         </span>

@@ -270,12 +270,27 @@ export const LaptopModel3D: React.FC<LaptopModel3DProps> = ({
   onOpenLive,
 }) => {
   const [isCompact, setIsCompact] = useState(false);
+  const [isLowPower, setIsLowPower] = useState(false);
 
   useEffect(() => {
     const sync = () => setIsCompact(window.innerWidth < 768);
     sync();
     window.addEventListener('resize', sync);
     return () => window.removeEventListener('resize', sync);
+  }, []);
+
+  useEffect(() => {
+    const nav = navigator as Navigator & {
+      connection?: { saveData?: boolean };
+      deviceMemory?: number;
+    };
+    const lowCores =
+      typeof navigator.hardwareConcurrency === 'number' &&
+      navigator.hardwareConcurrency <= 2;
+    const lowMem =
+      typeof nav.deviceMemory === 'number' && nav.deviceMemory <= 2;
+    const saveData = Boolean(nav.connection?.saveData);
+    setIsLowPower(lowCores || lowMem || saveData);
   }, []);
 
   const fallbackMarkup = (
@@ -296,20 +311,28 @@ export const LaptopModel3D: React.FC<LaptopModel3DProps> = ({
     </div>
   );
 
+  if (reducedMotion || isLowPower) {
+    return fallbackMarkup;
+  }
+
   return (
     <WebGLErrorBoundary fallback={fallbackMarkup}>
-      <div className="relative h-[260px] w-full min-[390px]:h-[300px] sm:h-[400px] lg:h-[520px] xl:h-[560px]">
+      <div className="relative h-[240px] w-full min-[390px]:h-[280px] sm:h-[380px] lg:h-[520px] xl:h-[560px]">
         <Canvas
           dpr={isCompact ? [1, 1.5] : [1, 2]}
           camera={{ position: [0.5, 1.15, 5.15], fov: 35 }}
-          gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
+          gl={{
+            antialias: !isCompact,
+            alpha: true,
+            powerPreference: isCompact ? 'default' : 'high-performance',
+          }}
         >
           <Suspense fallback={null}>
             <ambientLight intensity={0.8} color="#fff7f3" />
             <directionalLight position={[4, 6, 4]} intensity={1.55} color="#fffaf5" />
             <directionalLight position={[-4, 3, -2]} intensity={0.75} color="#f3c5cf" />
 
-            <Environment resolution={isCompact ? 128 : 256}>
+            <Environment resolution={isCompact ? 64 : 256}>
               <group rotation={[-Math.PI / 3, 0, 1]}>
                 <Lightformer
                   form="rect"
@@ -343,16 +366,18 @@ export const LaptopModel3D: React.FC<LaptopModel3DProps> = ({
               onOpenLive={onOpenLive}
             />
 
-            <ContactShadows
-              position={[0, -0.38, 0.25]}
-              opacity={0.28}
-              scale={8.2}
-              blur={2}
-              far={2.4}
-              frames={1}
-              resolution={isCompact ? 128 : 256}
-              color="#4a0918"
-            />
+            {!isCompact && (
+              <ContactShadows
+                position={[0, -0.38, 0.25]}
+                opacity={0.28}
+                scale={8.2}
+                blur={2}
+                far={2.4}
+                frames={1}
+                resolution={256}
+                color="#4a0918"
+              />
+            )}
           </Suspense>
         </Canvas>
       </div>

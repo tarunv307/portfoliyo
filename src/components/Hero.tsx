@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   motion,
   useMotionValue,
@@ -13,12 +13,22 @@ import {
 } from '../data/portfolioData';
 
 export const Hero: React.FC = () => {
-  const prefersReducedMotion = useReducedMotion();
+  const prefersReducedMotion = useReducedMotion() ?? false;
+  const [isMobileViewport, setIsMobileViewport] = useState<boolean>(false);
+  const disableHeavyMotion = prefersReducedMotion || isMobileViewport;
   const wmRef = useRef<SVGSVGElement | null>(null);
   const scriptRef = useRef<HTMLDivElement | null>(null);
   const badgeRef = useRef<HTMLDivElement | null>(null);
   const swayAnimRef = useRef<Animation | null>(null);
   const animatedRef = useRef(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 767px), (pointer: coarse)');
+    const sync = () => setIsMobileViewport(mq.matches);
+    sync();
+    mq.addEventListener('change', sync);
+    return () => mq.removeEventListener('change', sync);
+  }, []);
 
   // Subtle interactive 3D pointer parallax across hero depth planes (desktop pointer only)
   const pointerX = useMotionValue(0);
@@ -33,7 +43,7 @@ export const Hero: React.FC = () => {
   const fgParallaxX = useTransform(smoothX, [-1, 1], [16, -16]);
 
   useEffect(() => {
-    if (prefersReducedMotion || animatedRef.current) return;
+    if (disableHeavyMotion || animatedRef.current) return;
     animatedRef.current = true;
 
     if (wmRef.current) {
@@ -98,10 +108,10 @@ export const Hero: React.FC = () => {
     return () => {
       swayAnimRef.current?.cancel();
     };
-  }, [prefersReducedMotion]);
+  }, [disableHeavyMotion]);
 
   const handlePointerMove = (e: React.PointerEvent<HTMLElement>) => {
-    if (prefersReducedMotion || e.pointerType !== 'mouse') return;
+    if (disableHeavyMotion || e.pointerType !== 'mouse') return;
     const rect = e.currentTarget.getBoundingClientRect();
     const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
     const ny = ((e.clientY - rect.top) / rect.height) * 2 - 1;
@@ -115,7 +125,7 @@ export const Hero: React.FC = () => {
   };
 
   const handleBadgeHover = () => {
-    if (prefersReducedMotion || !badgeRef.current) return;
+    if (disableHeavyMotion || !badgeRef.current) return;
     badgeRef.current.animate(
       [
         { transform: 'rotate(0deg)' },
@@ -145,7 +155,7 @@ export const Hero: React.FC = () => {
       aria-label="Hero"
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
-      className="hero-studio-bg relative flex min-h-[100svh] w-full flex-col justify-between overflow-hidden pt-16 sm:pt-20 md:h-[100svh]"
+      className="hero-studio-bg relative flex min-h-[100svh] w-full flex-col justify-between overflow-hidden pt-20 sm:pt-24 md:min-h-[max(100svh,640px)] lg:min-h-[100svh]"
     >
       {/* Subtle architectural coordinate lines in background */}
       <div
@@ -154,10 +164,10 @@ export const Hero: React.FC = () => {
       />
 
       {/* Layer 1: Giant Wordmark + Handwritten Script */}
-      <div className="relative mx-auto w-full max-w-[1440px] px-3 pt-2 sm:px-6 sm:pt-4">
+      <div className="relative mx-auto w-full max-w-[1440px] px-4 pt-2 sm:px-8 sm:pt-4">
         <motion.div
           style={
-            prefersReducedMotion
+            disableHeavyMotion
               ? undefined
               : { x: wmParallaxX, y: wmParallaxY }
           }
@@ -217,13 +227,13 @@ export const Hero: React.FC = () => {
       {/* Layer 2: Center Cutout Portrait overlapping the wordmark (Zero laptop in initial viewport) */}
       <motion.div
         style={
-          prefersReducedMotion
+          disableHeavyMotion
             ? undefined
             : { x: portraitParallaxX, y: portraitParallaxY }
         }
-        className="pointer-events-none relative z-20 mx-auto -mt-6 flex w-full max-w-6xl flex-1 items-end justify-center px-4 md:absolute md:inset-x-0 md:bottom-0 md:mt-0"
+        className="pointer-events-none relative z-20 mx-auto -mt-4 flex w-full max-w-6xl flex-1 items-end justify-center px-4 md:absolute md:inset-x-0 md:bottom-0 md:mt-0"
       >
-        <div className="relative h-[50svh] max-h-[430px] min-h-[260px] w-[min(94vw,430px)] sm:h-[58svh] sm:max-h-[520px] md:h-[86svh] md:max-h-[820px] md:w-[min(82vw,680px)] lg:h-[89svh] lg:max-h-[870px] lg:w-[750px]">
+        <div className="relative aspect-[863/1024] max-h-[430px] min-h-[240px] w-[min(86vw,380px)] sm:max-h-[520px] sm:w-[min(78vw,460px)] md:h-[82svh] md:max-h-[780px] md:w-[min(78vw,640px)] lg:h-[88svh] lg:max-h-[870px] lg:w-[750px]">
           <picture className="block h-full w-full">
             <source srcSet={PROFILE.cutoutWebpSrc} type="image/webp" />
             <img
@@ -246,10 +256,10 @@ export const Hero: React.FC = () => {
       </motion.div>
 
       {/* Layer 3: Engineering Identity Card + Scroll Hint */}
-      <div className="relative z-30 mx-auto flex w-full max-w-[1440px] flex-col items-center gap-4 px-4 pb-5 pt-2 sm:px-8 sm:pb-7 md:flex-row md:items-end md:justify-between md:pt-0">
+      <div className="relative z-30 mx-auto flex w-full max-w-[1440px] flex-col items-center gap-4 px-4 pb-6 pt-2 sm:px-8 sm:pb-7 md:flex-row md:items-end md:justify-between md:pt-0">
         <motion.div
-          style={prefersReducedMotion ? undefined : { x: fgParallaxX }}
-          className="w-full max-w-sm rounded-2xl border border-burgundy-900/12 bg-white/92 px-4 py-3.5 text-ink-900 shadow-[0_14px_34px_-14px_rgba(74,9,24,0.2)] backdrop-blur-md"
+          style={disableHeavyMotion ? undefined : { x: fgParallaxX }}
+          className="w-full max-w-sm break-words rounded-2xl border border-burgundy-900/12 bg-white/92 px-4 py-3.5 text-ink-900 shadow-[0_14px_34px_-14px_rgba(74,9,24,0.2)] backdrop-blur-md"
         >
           <div className="flex items-center gap-2">
             <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-600" aria-hidden="true" />
@@ -257,10 +267,10 @@ export const Hero: React.FC = () => {
               {PROFILE.discipline}
             </span>
           </div>
-          <p className="mt-1.5 text-xs font-bold leading-snug text-ink-900 sm:text-[13px]">
+          <p className="mt-1.5 text-sm font-bold leading-snug text-ink-900 sm:text-sm">
             {PROFILE.role}
           </p>
-          <p className="mt-1 text-xs leading-snug text-ink-700">
+          <p className="mt-1 text-sm leading-snug text-ink-700 sm:text-xs">
             {PROFILE.supportingText}
           </p>
         </motion.div>
@@ -269,7 +279,7 @@ export const Hero: React.FC = () => {
         <button
           type="button"
           onClick={scrollToWork}
-          className="mx-auto flex flex-col items-center gap-1.5 rounded-full border border-burgundy-900/12 bg-[#fdfbf7] px-5 py-2 text-[var(--hint-ink)] shadow-[0_10px_24px_-8px_rgba(39,3,11,0.22)] transition hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-burgundy-700 md:mx-0"
+          className="mx-auto flex min-h-[44px] flex-col items-center justify-center gap-1.5 rounded-full border border-burgundy-900/12 bg-[#fdfbf7] px-5 py-2.5 text-[var(--hint-ink)] shadow-[0_10px_24px_-8px_rgba(39,3,11,0.22)] transition hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-burgundy-700 md:mx-0"
         >
           <div className="hint-drip-track" aria-hidden="true">
             <div className="hint-drip-bead" />
@@ -286,7 +296,7 @@ export const Hero: React.FC = () => {
       {/* Hanging Engineer ID Lanyard Card (Enlarged for visual impact & readability) */}
       <div
         ref={badgeRef}
-        className="pointer-events-none absolute right-[-28px] top-[-96px] z-30 hidden w-[300px] origin-top md:block lg:right-[-24px] lg:top-[-145px] lg:w-[440px] xl:right-0 xl:top-[-165px] xl:w-[490px]"
+        className="pointer-events-none absolute right-[-20px] top-[-84px] z-30 hidden w-[250px] origin-top md:block lg:right-[-24px] lg:top-[-145px] lg:w-[420px] xl:right-0 xl:top-[-165px] xl:w-[490px]"
       >
         <div
           onPointerEnter={handleBadgeHover}

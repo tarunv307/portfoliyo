@@ -7,7 +7,7 @@ export const Achievements: React.FC = () => {
     <section
       id="achievements"
       aria-labelledby="achievements-heading"
-      className="mx-auto max-w-7xl px-4 py-16 sm:px-8 sm:py-24"
+      className="mx-auto max-w-7xl scroll-mt-20 px-4 py-12 sm:scroll-mt-24 sm:px-8 sm:py-16 lg:py-24"
     >
       <div className="border-b border-burgundy-900/15 pb-8">
         <p className="font-mono text-xs uppercase tracking-[0.24em] text-burgundy-700">
@@ -15,11 +15,11 @@ export const Achievements: React.FC = () => {
         </p>
         <h2
           id="achievements-heading"
-          className="mt-2 font-display text-3xl font-extrabold uppercase tracking-tight text-ink-900 sm:text-5xl"
+          className="mt-2 break-words font-display text-3xl font-extrabold uppercase tracking-tight text-ink-900 sm:text-5xl lg:text-6xl"
         >
           Achievements
         </h2>
-        <p className="mt-2 max-w-2xl text-sm leading-relaxed text-ink-700 sm:text-base">
+        <p className="mt-2 max-w-2xl break-words text-base leading-relaxed text-ink-700">
           Hackathon milestones, innovation boot camp participation, and verified cloud credentials.
         </p>
       </div>
@@ -35,10 +35,10 @@ export const Achievements: React.FC = () => {
                 {String(idx + 1).padStart(2, '0')}
               </span>
               <div className="min-w-0">
-                <h3 className="text-base font-semibold text-ink-900 sm:text-lg">
+                <h3 className="break-words text-base font-semibold text-ink-900 sm:text-lg">
                   {item.title}
                 </h3>
-                <p className="text-xs text-ink-500 sm:text-sm">{item.detail}</p>
+                <p className="break-words text-base text-ink-500 sm:text-sm">{item.detail}</p>
               </div>
             </div>
 
